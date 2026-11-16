@@ -433,6 +433,56 @@ const EX = {
       "Follow the pacer. If it feels too fast or slow, breathe at your own pace with the same shape: double inhale, long exhale."],
     tip:"In a 2023 Stanford randomized trial, 5 minutes a day of cyclic sighing improved mood and lowered resting breathing rate more than mindfulness meditation, and edged out box breathing.", q:"cyclic sighing breathing"},
 
+  settleBreath: {name:"Settle: Slow Breathing", area:"Breath", type:"hold", sets:1, hold:60, rest:0,
+    pattern:[{l:"Inhale · nose",d:4,to:1},{l:"Exhale slowly",d:6,to:.35}],
+    equip:"On your back · calves resting on a chair or couch",
+    cue:"Lie on your back with your calves on a chair, hips and knees about 90°. Breathe in for 4, out for 6. Let your ribs drop and your low back rest on the floor.",
+    steps:["Lie on your back with your calves resting on a chair or couch seat.","Rest your hands on your lower ribs.","In through the nose for 4, out slowly for 6. Let your shoulders and jaw go heavy."],
+    tip:"This lowers resting muscle tone before you move, so the rest of the flow goes further with less fight.", q:"90 90 breathing position"},
+
+  catCow: {name:"Slow Cat-Cow", area:"Posture", type:"hold", sets:1, hold:60, rest:0, meta:"1 min · slow", workText:"About 5 seconds each way.",
+    equip:"Floor · pad under your right knee",
+    cue:"On hands and knees, round your spine up one segment at a time, then arch it one segment at a time. About 5 seconds each way.",
+    steps:["Hands under shoulders, knees under hips. Put a folded towel or pad under your right knee.",
+      "Round up slowly: tuck your tailbone first, then let the curve travel up to your neck. Exhale as you round.",
+      "Reverse it: tip your tailbone up, let your chest sink through your arms, look slightly forward. Inhale as you arch.",
+      "Go slowly enough that you can feel each part of the spine move."],
+    tip:"Left shoulder: keep a soft bend in the elbows and don't sink into the shoulder. If your wrists or shoulder complain, do it on your forearms.", q:"segmental cat cow"},
+
+  benchLatCR: {name:"Bench Lat Stretch · Contract-Relax", area:"Shoulder", type:"hold", sets:1, hold:60, rest:0, meta:"1 min · press 5s, relax, sink", workText:"Press 5 seconds, relax, sink deeper.",
+    equip:"Bench, couch, or chair",
+    cue:"Same position as the bench lat stretch. Press your elbows down into the bench at about 30% effort for 5 seconds, relax, exhale, and sink deeper. Repeat.",
+    steps:["Kneel facing the bench with your elbows on the edge, close together, palms together. Sit your hips back until you feel the stretch.",
+      "Press your elbows straight down into the bench, gently, about 30% effort, for 5 seconds.",
+      "Relax fully, breathe out slowly, and let your chest sink a little lower.",
+      "Repeat 3–4 times, sinking slightly further each round."],
+    tip:"Tensing the stretched muscle and then relaxing it reliably gives more range than a plain hold. Left shoulder: stop short of any pinch.", q:"contract relax PNF lat stretch"},
+
+  hipFlexorCR: {name:"Half-Kneeling Hip Flexor Stretch", area:"Posture", type:"hold", labels:["Right knee down","Left knee down"], hold:30, rest:5, meta:"30s per side", workText:"Squeeze the glute 5 seconds, relax, ease forward.",
+    equip:"Pillow or pad under the knee",
+    cue:"Kneel on one knee, tuck your pelvis under, and squeeze the glute on the kneeling side for 5 seconds. Relax, then shift your hips forward slightly.",
+    steps:["Kneel on one knee on a pillow, other foot flat in front, both knees about 90°.",
+      "Tuck your tailbone under, like zipping up tight pants. You should already feel the front of the kneeling hip.",
+      "Squeeze the glute on the kneeling side for 5 seconds, relax, then ease your hips forward an inch. Repeat.",
+      "Stay tall. Don't lean back or arch your low back."],
+    tip:"Right knee: use a thick pad and keep the pressure just below the kneecap. If kneeling on it hurts, do that side standing in a split stance.", q:"half kneeling hip flexor stretch posterior pelvic tilt"},
+
+  hipCircles: {name:"Standing Hip Circles", area:"Knee", type:"hold", labels:["Right leg","Left leg"], hold:30, rest:0,
+    equip:"Wall or counter for balance",
+    cue:"Holding a wall, lift one knee up in front, open it out to the side, then sweep it behind you in one slow circle. About 3 circles per leg.",
+    steps:["Stand tall with one hand on a wall. Keep your pelvis and trunk still.",
+      "Lift your knee to hip height, open it out to the side, rotate so the foot swings up behind you, then lower it back under you.",
+      "Reverse direction on the next rep. Roughly 10 seconds per circle."],
+    tip:"The standing leg stays soft and still. On the left-leg side your right knee is the standing one, so don't let it twist.", q:"standing hip CARs"},
+
+  wallSlideSlow: {name:"Elbows-In Wall Slides", area:"Shoulder", type:"reps", sets:1, reps:"5", repNote:"slow reps · lift off at the top", rest:0,
+    equip:"Wall",
+    cue:"Your test move. Forearms on the wall, elbows shoulder-width and staying in. Slide up slowly as far as you can, lift your hands an inch off the wall, then slide down.",
+    steps:["Face the wall with your forearms on it, elbows shoulder-width, pinkie edge against the wall.",
+      "Slide your hands up slowly, keeping your elbows from flaring out and your ribs from flaring forward.",
+      "At your top position, lift your hands an inch off the wall for 2 seconds, then slide back down."],
+    tip:"This uses the range you just opened up while it's available, which is what helps it stick. Left shoulder: stay below any pinch.", q:"wall slide elbows in lift off"},
+
   slowBreath: {name:"Slow Breathing · 6 per Minute", area:"Breath", type:"hold", sets:1, hold:300, rest:0,
     pattern:[{l:"Inhale · nose",d:4,to:1},{l:"Exhale slowly",d:6,to:.35}],
     equip:"Sitting or lying down",
@@ -456,6 +506,8 @@ const WARMUP = ["armSwings","shoulderCARs","trunkTwist","legSwings","marches"];
 const MODES = {
   daily: {title:"Daily 5", main:true, time:"~5 min", desc:"The one thing to do most days: loosen the upper back, stretch the lats, one round of Y-T-W.",
     list:[v("thoracic"), v("benchLat"), v("proneYTW")]},
+  flow: {title:"Slow Flow", time:"~8 min", desc:"A slow, pain-free mobility flow: settle your breathing, move the spine, then work the lats, shoulders and hips with contract-relax and controlled circles. Stay at about 70% of your range. A swap for Daily 5 on days you want it, not an extra.",
+    list:[v("settleBreath"), v("catCow"), v("openBook",{reps:"4", meta:"4 slow per side", repNote:"slow reps · 2-sec pause open"}), v("benchLatCR"), v("shoulderCARs"), v("hipFlexorCR"), v("hipCircles"), v("wallSlideSlow")]},
   work: {title:"At Work", time:"~8 min", desc:"Seated or standing, no equipment. Tap any move to do just that one between cases, or run the whole set.",
     list:[v("chinTuck"), v("seatedYTW"), v("deskFacePull"), v("isoER"), v("lowDoorway"), v("sitStand"), v("quadSet"), v("quickReset")]},
   quick:{title:"Home Quick", time:"~11 min", desc:"The minimum day. A short warm-up, the three highest-value moves, and a back reset.",
@@ -670,7 +722,7 @@ function renderDynamic(){
   } else {
     ph.textContent=setName(e,S.set)||"Hold";
     if(e.pattern){ ph.textContent="Breathe"; }
-    else sub.textContent="Hold steady and breathe.";
+    else sub.textContent=e.workText||"Hold steady and breathe.";
     num.textContent=fmt(S.rem); ring.style.strokeDashoffset=C*(1-S.rem/S.total);
     btn.textContent = e.pattern ? (S.ex===S.list.length-1?"End & mark done ✓":"End early → next move") : last ? (S.ex===S.list.length-1?"End early ✓":"End early → next move") : "End hold early";
   }
