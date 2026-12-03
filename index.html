@@ -467,6 +467,16 @@ const EX = {
       "Stay tall. Don't lean back or arch your low back."],
     tip:"Right knee: use a thick pad and keep the pressure just below the kneecap. If kneeling on it hurts, do that side standing in a split stance.", q:"half kneeling hip flexor stretch posterior pelvic tilt"},
 
+  figure4: {name:"Figure-4 Hip Stretch", area:"Knee", type:"hold", labels:["Right leg","Left leg"], hold:45, rest:5, meta:"45s per side",
+    workText:"Feel it in the outer hip and glute. Nothing at the knee.",
+    equip:"On your back · floor or bed",
+    cue:"Lie on your back, knees bent. Cross one ankle over the opposite knee, then pull the uncrossed thigh toward your chest until the crossed-leg hip stretches.",
+    steps:["Lie on your back with both knees bent, feet flat.",
+      "Cross your ankle over the opposite thigh just above the knee, letting that knee fall outward.",
+      "Reach through and hold the back of the uncrossed thigh, then pull it toward your chest.",
+      "Stop where you feel a firm stretch in the outer hip and glute of the crossed leg. Breathe slowly and hold."],
+    tip:"You should feel this at the hip and nothing at the knee. If the right knee twists or pinches, ease off or keep the other foot on the floor. A pinch deep in the front of the hip means back off too.", q:"supine figure 4 stretch"},
+
   hipCircles: {name:"Standing Hip Circles", area:"Knee", type:"hold", labels:["Right leg","Left leg"], hold:30, rest:0,
     equip:"Wall or counter for balance",
     cue:"Holding a wall, lift one knee up in front, open it out to the side, then sweep it behind you in one slow circle. About 3 circles per leg.",
@@ -504,8 +514,8 @@ function v(base, over){ return Object.assign({key:base}, EX[base], over||{}); }
 
 const WARMUP = ["armSwings","shoulderCARs","trunkTwist","legSwings","marches"];
 const MODES = {
-  daily: {title:"Daily 5", main:true, time:"~5 min", desc:"The one thing to do most days: loosen the upper back, stretch the lats, one round of Y-T-W.",
-    list:[v("thoracic"), v("benchLat"), v("proneYTW")]},
+  daily: {title:"Daily 5", main:true, time:"~7 min", desc:"The one thing to do most days: loosen the upper back, stretch the lats, one round of Y-T-W, then open the hips.",
+    list:[v("thoracic"), v("benchLat"), v("proneYTW"), v("figure4")]},
   flow: {title:"Slow Flow", time:"~8 min", desc:"A slow, pain-free mobility flow: settle your breathing, move the spine, then work the lats, shoulders and hips with contract-relax and controlled circles. Stay at about 70% of your range. A swap for Daily 5 on days you want it, not an extra.",
     list:[v("settleBreath"), v("catCow"), v("openBook",{reps:"4", meta:"4 slow per side", repNote:"slow reps · 2-sec pause open"}), v("benchLatCR"), v("shoulderCARs"), v("hipFlexorCR"), v("hipCircles"), v("wallSlideSlow")]},
   work: {title:"At Work", time:"~8 min", desc:"Seated or standing, no equipment. Tap any move to do just that one between cases, or run the whole set.",
