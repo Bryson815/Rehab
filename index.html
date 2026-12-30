@@ -71,7 +71,16 @@ details.moves[open] summary::after{content:' ▴'}
 .row-meta{font-size:12px;color:var(--muted);margin-top:2px}
 .chev{color:var(--muted);font-size:18px}
 .l-foot{flex-shrink:0;padding:10px 16px 16px;border-top:1px solid var(--divider);display:flex;flex-direction:column;gap:8px}
-.mode-card{width:100%;text-align:left;color:var(--ink)}
+.mode-hit{flex:1;min-width:0;background:none;border:none;color:var(--ink);text-align:left;padding:0}
+.peek-btn{flex-shrink:0;width:44px;height:44px;background:var(--surface2);border:none;border-radius:12px;color:var(--ink);font-size:16px}
+.peek{margin-top:12px;border-top:1px solid var(--divider)}
+.peek-row{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--divider);font-size:14px}
+.peek-row .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.peek-name{flex:1;min-width:0}
+.pk-side{color:var(--muted);font-size:12px}
+.peek-meta{font-size:11px;color:var(--muted);text-align:right;max-width:45%}
+.pk-done .peek-name{text-decoration:line-through;opacity:.55}
+.peek-open{width:100%;background:none;border:none;color:var(--accent);font-size:14px;font-weight:600;text-align:left;padding:12px 2px 0}
 .mode-main{border:1.5px solid var(--accent);background:rgba(212,118,59,.10)}
 .mode-main .mode-title{font-size:28px}
 .mode-main .mode-desc{color:var(--ink);opacity:.8}
@@ -573,6 +582,8 @@ const isBreath=m=>MODES[m]&&MODES[m].group==="breathe";
 
 // ---------- HOME ----------
 function exMeta(e){ const n=nSets(e); if(e.meta) return e.meta; return e.type==="reps" ? `${e.labels?e.labels.join("-")+" · ":n>1?n+" × ":""}${e.reps} reps` : e.pattern ? `${Math.round(e.hold/60)||1} min guided` : e.labels ? `${e.labels.join(" / ")} · ${e.hold}s` : `${n>1?n+" × ":""}${e.hold}s hold`; }
+const PEEK=new Set(load("rehabPeek",[]));
+function togglePeek(k){ PEEK.has(k)?PEEK.delete(k):PEEK.add(k); save("rehabPeek",[...PEEK]); renderHome(); }
 function renderHome(){
   const dd=daysActive(m=>m==="daily"), other=daysActive(m=>m!=="daily");
   document.getElementById("weekLine").innerHTML = `Daily 5: <b>${dd}</b> of the last 7 days${other?` · something optional on <b>${other}</b>`:""}`;
@@ -580,7 +591,9 @@ function renderHome(){
     ["sigh5","slow5","reset1"].map(k=>`<button class="b-btn" onclick="runSingle('${k}',0)"><b>${MODES[k].title}${countDone(k)?" ✓":""}</b><span>${MODES[k].time}</span></button>`).join("")}</div></div>`;
   document.getElementById("modes").innerHTML = Object.entries(MODES).filter(([k,m])=>!m.group).map(([k,m])=>{
     const d=countDone(k), n=m.list.length;
-    return `<button class="mode mode-card${m.main?" mode-main":""}" onclick="openMode('${k}')"><div class="mode-top"><div><div class="mode-title">${m.title}</div><div class="mode-meta">${m.time} · ${n} moves · last: ${lastDone(x=>x===k)}</div>${d?`<div class="mode-prog">${d===n?"All done today ✓":`${d} of ${n} done today`}</div>`:""}</div><span class="mode-go">›</span></div>${m.main?`<div class="mode-desc">${m.desc}</div>`:""}</button>${m.main?`<div class="opt-head">Optional</div><div class="opt-sub">Extras for when you feel like it. Skipping these isn't falling behind.</div>`:""}`;
+    const open=PEEK.has(k);
+    const peek = open ? `<div class="peek">${m.list.map(e=>`<div class="peek-row${isDone(k,e.key)?" pk-done":""}"><span class="dot" style="background:${AREA_COLOR[e.area]}"></span><span class="peek-name">${e.name}${e.side?` <span class="pk-side">(${e.side})</span>`:""}</span><span class="peek-meta">${exMeta(e)}</span></div>`).join("")}<button class="peek-open" onclick="openMode('${k}')">Open ${m.title} ›</button></div>` : "";
+    return `<div class="mode${m.main?" mode-main":""}"><div class="mode-top"><button class="mode-hit" onclick="openMode('${k}')"><div class="mode-title">${m.title}</div><div class="mode-meta">${m.time} · ${n} moves · last: ${lastDone(x=>x===k)}</div>${d?`<div class="mode-prog">${d===n?"All done today ✓":`${d} of ${n} done today`}</div>`:""}</button><button class="peek-btn" aria-label="${open?"Hide":"Show"} exercises" aria-expanded="${open}" onclick="togglePeek('${k}')">${open?"▴":"▾"}</button></div>${m.main?`<div class="mode-desc">${m.desc}</div>`:""}${peek}</div>${m.main?`<div class="opt-head">Optional</div><div class="opt-sub">Extras for when you feel like it. Skipping these isn't falling behind.</div>`:""}`;
   }).join("") + breatheCard;
 }
 
