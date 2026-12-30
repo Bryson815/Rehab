@@ -46,8 +46,13 @@ details.moves[open] summary::after{content:' ▴'}
 .note b{color:var(--ink)}
 
 /* MODE LIST */
-.l-head{display:flex;align-items:center;gap:10px;padding:14px 16px 6px;flex-shrink:0}
-.back{background:var(--surface2);border:none;color:var(--ink);border-radius:10px;padding:8px 12px;font-size:15px}
+.l-head{display:flex;align-items:center;gap:10px;padding:14px 0 6px 16px;flex-shrink:0}
+.tabs{flex:1;display:flex;gap:6px;overflow-x:auto;padding-right:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;background:none;border:1px solid var(--divider);color:var(--muted);border-radius:18px;padding:7px 12px;font-size:13px;font-weight:500;white-space:nowrap}
+.tab.on{background:var(--ink);border-color:var(--ink);color:#1A1A1A}
+.w-left{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.back{flex-shrink:0;background:var(--surface2);border:none;color:var(--ink);border-radius:10px;padding:8px 12px;font-size:15px;white-space:nowrap}
 .l-scroll{flex:1;overflow-y:auto;padding:4px 16px 16px;-webkit-overflow-scrolling:touch}
 .l-title{font-family:'DM Serif Display',Georgia,serif;font-size:30px;letter-spacing:-.5px;line-height:1.1}
 .l-prog{font-size:13px;color:var(--muted);margin-top:4px}
@@ -149,7 +154,7 @@ ol.steps li{margin-bottom:6px}
 <div class="screen active" id="home">
   <div class="home-scroll">
     <div class="home-title">Daily Rehab</div>
-    <div class="home-sub">Left shoulder · Right knee · Posture</div>
+    <div class="home-sub">Left shoulder · Left knee · Posture</div>
     <div class="week" id="weekLine"></div>
     <div id="modes"></div>
     <div class="note"><b>Pinch rule:</b> muscle burn = good · stretch = fine · pinch or sharp pain = stop just short of it. The pinch-free range should grow over a few weeks.</div>
@@ -158,7 +163,7 @@ ol.steps li{margin-bottom:6px}
 </div>
 
 <div class="screen" id="list">
-  <div class="l-head"><button class="back" onclick="goHome()">← Home</button></div>
+  <div class="l-head"><button class="back" onclick="back()">← Home</button><div class="tabs" id="lTabs"></div></div>
   <div class="l-scroll">
     <div class="l-title" id="lTitle"></div>
     <div class="l-prog" id="lProg"></div>
@@ -170,9 +175,12 @@ ol.steps li{margin-bottom:6px}
 
 <div class="screen" id="workout">
   <div class="w-head">
-    <div>
-      <div class="w-count" id="wCount"></div>
-      <div class="w-area"><span class="dot" id="wDot"></span><span id="wArea"></span><span class="side" id="wSide"></span></div>
+    <div class="w-left">
+      <button class="back" id="wBack" onclick="quitW()">←</button>
+      <div>
+        <div class="w-count" id="wCount"></div>
+        <div class="w-area"><span class="dot" id="wDot"></span><span id="wArea"></span><span class="side" id="wSide"></span></div>
+      </div>
     </div>
     <button class="pill-btn" onclick="pauseW()">Pause</button>
   </div>
@@ -283,12 +291,12 @@ const EX = {
     equip:"Chair",
     cue:"Arms crossed. Stand up, then lower back to the chair over 3–4 seconds. Touch the seat, don't plop.",
     steps:["Sit near the front of the chair, feet hip-width, arms crossed over your chest.","Stand up by driving through your heels.","Lower back down slowly over 3–4 seconds until you just touch the seat, then stand again."],
-    tip:"Knees track over your toes. If your right knee complains, use a higher seat.", q:"slow eccentric sit to stand exercise"},
+    tip:"Knees track over your toes. If your left knee complains, use a higher seat.", q:"slow eccentric sit to stand exercise"},
 
-  quadSet: {name:"Seated Quad Sets", area:"Knee", side:"Right", type:"hold", sets:6, hold:10, rest:3,
+  quadSet: {name:"Seated Quad Sets", area:"Knee", side:"Left", type:"hold", sets:6, hold:10, rest:3,
     equip:"Chair",
-    cue:"Straighten your right knee under the desk and squeeze your thigh as hard as you can. Hold 10 seconds.",
-    steps:["Sit with your right leg out in front of you, heel on the floor or lifted slightly.","Straighten the knee fully and tighten the quad hard.","Hold 10 seconds, relax 3, repeat."],
+    cue:"Straighten your left knee under the desk and squeeze your thigh as hard as you can. Hold 10 seconds.",
+    steps:["Sit with your left leg out in front of you, heel on the floor or lifted slightly.","Straighten the knee fully and tighten the quad hard.","Hold 10 seconds, relax 3, repeat."],
     tip:"Pull your toes back toward you to get a stronger squeeze.", q:"seated quad set exercise"},
 
   eccCurl: {name:"Eccentric Biceps Curl", area:"Shoulder", side:"Left", type:"reps", sets:2, reps:"8", repNote:"reps · 5 sec lowering", rest:30,
@@ -307,13 +315,13 @@ const EX = {
       "Each rep: shoulder blades toward your back pockets, lift a few inches, hold 2 seconds, lower slowly."],
     tip:"Left shoulder: keep the W low and stop just short of any pinch. Don't lift your head or arch your low back to get height.", q:"prone Y T W exercise"},
 
-  stepDown: {name:"Stair Step-Downs", area:"Knee", side:"Right", type:"reps", sets:2, reps:"10", repNote:"reps · 3–4 sec down", rest:20,
+  stepDown: {name:"Stair Step-Downs", area:"Knee", side:"Left", type:"reps", sets:2, reps:"10", repNote:"reps · 3–4 sec down", rest:20,
     equip:"Bottom stair",
-    cue:"Stand on the bottom step on your RIGHT foot. Lower your left heel toward the floor over 3–4 seconds, tap lightly, push back up.",
-    steps:["Stand on the bottom step on your right foot, left foot hanging off the edge. Light hand on the rail for balance only.",
-      "Bend your right knee and slowly lower your left heel toward the floor over 3–4 seconds.",
-      "Tap the floor lightly, then push back up through your right heel."],
-    tip:"Right knee stays over your second toe. Don't let it cave inward.", q:"eccentric step down exercise knee"},
+    cue:"Stand on the bottom step on your LEFT foot. Lower your right heel toward the floor over 3–4 seconds, tap lightly, push back up.",
+    steps:["Stand on the bottom step on your left foot, right foot hanging off the edge. Light hand on the rail for balance only.",
+      "Bend your left knee and slowly lower your right heel toward the floor over 3–4 seconds.",
+      "Tap the floor lightly, then push back up through your left heel."],
+    tip:"Left knee stays over your second toe. Don't let it cave inward.", q:"eccentric step down exercise knee"},
 
   thoracic: {name:"Thoracic Extension", area:"Posture", type:"hold", sets:1, hold:60, rest:0,
     equip:"Foam roller or rolled towel",
@@ -409,7 +417,7 @@ const EX = {
     steps:["Trunk twists: feet hip-width, knees soft, arms crossed over your chest. Rotate your chest left and right, hips mostly still.",
       "Golf swings: swing both arms back and through like a slow golf swing, turning through your whole body.",
       "Let the back foot pivot onto its toe on each follow-through."],
-    tip:"Right knee: always let the foot turn with you. Never twist over a planted foot.", q:"standing trunk rotation warm up"},
+    tip:"Left knee: always let the foot turn with you. Never twist over a planted foot.", q:"standing trunk rotation warm up"},
 
   legSwings: {name:"Leg Swings", area:"Knee", type:"hold", labels:["Right leg","Left leg"], hold:30, rest:0,
     equip:"Wall or counter for balance",
@@ -441,9 +449,9 @@ const EX = {
     tip:"This lowers resting muscle tone before you move, so the rest of the flow goes further with less fight.", q:"90 90 breathing position"},
 
   catCow: {name:"Slow Cat-Cow", area:"Posture", type:"hold", sets:1, hold:60, rest:0, meta:"1 min · slow", workText:"About 5 seconds each way.",
-    equip:"Floor · pad under your right knee",
+    equip:"Floor · pad under your left knee",
     cue:"On hands and knees, round your spine up one segment at a time, then arch it one segment at a time. About 5 seconds each way.",
-    steps:["Hands under shoulders, knees under hips. Put a folded towel or pad under your right knee.",
+    steps:["Hands under shoulders, knees under hips. Put a folded towel or pad under your left knee.",
       "Round up slowly: tuck your tailbone first, then let the curve travel up to your neck. Exhale as you round.",
       "Reverse it: tip your tailbone up, let your chest sink through your arms, look slightly forward. Inhale as you arch.",
       "Go slowly enough that you can feel each part of the spine move."],
@@ -465,7 +473,7 @@ const EX = {
       "Tuck your tailbone under, like zipping up tight pants. You should already feel the front of the kneeling hip.",
       "Squeeze the glute on the kneeling side for 5 seconds, relax, then ease your hips forward an inch. Repeat.",
       "Stay tall. Don't lean back or arch your low back."],
-    tip:"Right knee: use a thick pad and keep the pressure just below the kneecap. If kneeling on it hurts, do that side standing in a split stance.", q:"half kneeling hip flexor stretch posterior pelvic tilt"},
+    tip:"Left knee: use a thick pad and keep the pressure just below the kneecap. If kneeling on it hurts, do that side standing in a split stance.", q:"half kneeling hip flexor stretch posterior pelvic tilt"},
 
   figure4: {name:"Figure-4 Hip Stretch", area:"Knee", type:"hold", labels:["Right leg","Left leg"], hold:45, rest:5, meta:"45s per side",
     workText:"Feel it in the outer hip and glute. Nothing at the knee.",
@@ -475,7 +483,7 @@ const EX = {
       "Cross your ankle over the opposite thigh just above the knee, letting that knee fall outward.",
       "Reach through and hold the back of the uncrossed thigh, then pull it toward your chest.",
       "Stop where you feel a firm stretch in the outer hip and glute of the crossed leg. Breathe slowly and hold."],
-    tip:"You should feel this at the hip and nothing at the knee. If the right knee twists or pinches, ease off or keep the other foot on the floor. A pinch deep in the front of the hip means back off too.", q:"supine figure 4 stretch"},
+    tip:"You should feel this at the hip and nothing at the knee. If the left knee twists or pinches, ease off or keep the other foot on the floor. A pinch deep in the front of the hip means back off too.", q:"supine figure 4 stretch"},
 
   hipCircles: {name:"Standing Hip Circles", area:"Knee", type:"hold", labels:["Right leg","Left leg"], hold:30, rest:0,
     equip:"Wall or counter for balance",
@@ -483,7 +491,7 @@ const EX = {
     steps:["Stand tall with one hand on a wall. Keep your pelvis and trunk still.",
       "Lift your knee to hip height, open it out to the side, rotate so the foot swings up behind you, then lower it back under you.",
       "Reverse direction on the next rep. Roughly 10 seconds per circle."],
-    tip:"The standing leg stays soft and still. On the left-leg side your right knee is the standing one, so don't let it twist.", q:"standing hip CARs"},
+    tip:"The standing leg stays soft and still. On the right-leg side your left knee is the standing one, so don't let it twist.", q:"standing hip CARs"},
 
   wallSlideSlow: {name:"Elbows-In Wall Slides", area:"Shoulder", type:"reps", sets:1, reps:"5", repNote:"slow reps · lift off at the top", rest:0,
     equip:"Wall",
@@ -578,9 +586,15 @@ function renderHome(){
 
 // ---------- MODE LIST ----------
 let LIST=null;
-function openMode(k){ LIST=k; renderList(); show("list"); document.querySelector(".l-scroll").scrollTop=0; }
+function openMode(k){
+  if(!LIST) pushNav();          // coming from home: one step deeper; switching tabs stays at the same depth
+  LIST=k; renderList(); show("list"); document.querySelector(".l-scroll").scrollTop=0;
+  const on=document.querySelector("#lTabs .on"); if(on) on.scrollIntoView({inline:"center", block:"nearest"});
+}
 function renderList(){
   const m=MODES[LIST], n=m.list.length, d=countDone(LIST);
+  document.getElementById("lTabs").innerHTML = Object.entries(MODES).filter(([k,x])=>!x.group).map(([k,x])=>
+    `<button class="tab${k===LIST?" on":""}" onclick="openMode('${k}')">${x.title}${countDone(k)===x.list.length?" ✓":""}</button>`).join("");
   document.getElementById("lTitle").textContent=m.title;
   document.getElementById("lProg").innerHTML = d ? `<b>${d} of ${n}</b> done today · ${m.time} total` : `${m.time} total · ${n} moves`;
   document.getElementById("lDesc").textContent=m.desc;
@@ -622,7 +636,8 @@ function setName(e,i){ const n=nSets(e); if(e.labels) return `${e.labels[i]} · 
 function show(id){ document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("active", s.id===id)); }
 
 function begin(mode, list, single){
-  unlockAudio(); lockScreen();
+  unlockAudio(); lockScreen(); pushNav();
+  document.getElementById("wBack").setAttribute("aria-label", LIST ? "Back to list" : "Back to home");
   Object.assign(S,{mode, list, single, ex:0, paused:false, active:true, start:Date.now()});
   document.getElementById("strip").innerHTML = list.length>1 ? list.map((_,i)=>`<div class="seg" id="seg${i}"></div>`).join("") : "";
   document.getElementById("navRow").style.display = single ? "none" : "flex";
@@ -774,8 +789,19 @@ function pauseW(){
 }
 function resumeW(){ unlockAudio(); S.paused=false; show("workout"); }
 function stopAll(){ clearInterval(S.iv); S.iv=null; S.active=false; S.paused=false; S.wait=false; unlockScreen(); }
-function leaveRun(){ if(isBreath(S.mode)||!MODES[S.mode]) goHome(); else openMode(S.mode); }
-function quitW(){ stopAll(); leaveRun(); }
+// ---------- NAVIGATION (also makes the phone's back gesture work) ----------
+let depth=0;
+function pushNav(){ depth++; try{ history.pushState({d:depth},""); }catch(e){} }
+function onBack(){
+  depth=Math.max(0,depth-1);
+  if(S.active) stopAll();
+  if(LIST && depth>=1){ renderList(); show("list"); }
+  else { LIST=null; renderHome(); show("home"); }
+}
+function back(){ if(depth>0){ try{ history.back(); return; }catch(e){} } onBack(); }
+window.addEventListener("popstate", onBack);
+function leaveRun(){ back(); }
+function quitW(){ stopAll(); back(); }
 function finish(){
   stopAll(); sFinish();
   if(S.single){ leaveRun(); return; }
@@ -784,7 +810,7 @@ function finish(){
   document.getElementById("dWeek").textContent=daysActive(()=>true);
   show("done");
 }
-function goHome(){ LIST=null; renderHome(); show("home"); }
+function goHome(){ LIST=null; depth=0; renderHome(); show("home"); }
 
 renderHome();
 if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js").catch(()=>{}); }
